@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Restful Booker API Suite" verbose="1">
-    <test name="Smoke">
+    <test name="API Tests">
         <classes>
             <class name="com.jeetbangoria.restfulbooker.tests.HealthCheckTest"/>
+            <class name="com.jeetbangoria.restfulbooker.tests.auth.AuthTests"/>
+            <class name="com.jeetbangoria.restfulbooker.tests.booking.CreateBookingTests"/>
+            <class name="com.jeetbangoria.restfulbooker.tests.booking.GetBookingTests"/>
+            <class name="com.jeetbangoria.restfulbooker.tests.booking.UpdateBookingTests"/>
+            <class name="com.jeetbangoria.restfulbooker.tests.booking.DeleteBookingTests"/>
         </classes>
     </test>
 </suite>
