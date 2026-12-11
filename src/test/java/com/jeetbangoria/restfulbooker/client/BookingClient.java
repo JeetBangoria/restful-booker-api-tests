@@ -68,6 +68,14 @@ public class BookingClient {
                 .put("/booking/{id}");
     }
 
+    public Response updateUnauthenticated(int id, Booking booking) {
+        return given(SpecFactory.jsonRequest())
+                .pathParam("id", id)
+                .body(booking)
+                .when()
+                .put("/booking/{id}");
+    }
+
     public Response partialUpdate(int id, Map<String, Object> fields, String token) {
         return given(SpecFactory.jsonRequest())
                 .cookie("token", token)
@@ -80,6 +88,13 @@ public class BookingClient {
     public Response delete(int id, String token) {
         return given(SpecFactory.jsonRequest())
                 .cookie("token", token)
+                .pathParam("id", id)
+                .when()
+                .delete("/booking/{id}");
+    }
+
+    public Response deleteUnauthenticated(int id) {
+        return given(SpecFactory.jsonRequest())
                 .pathParam("id", id)
                 .when()
                 .delete("/booking/{id}");

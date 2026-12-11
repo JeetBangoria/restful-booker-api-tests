@@ -5,6 +5,8 @@ import com.jeetbangoria.restfulbooker.model.AuthRequest;
 import com.jeetbangoria.restfulbooker.specs.SpecFactory;
 import io.restassured.response.Response;
 
+import java.util.Map;
+
 import static io.restassured.RestAssured.given;
 
 /**
@@ -15,6 +17,17 @@ public class AuthClient {
     public Response createToken(String username, String password) {
         return given(SpecFactory.jsonRequest())
                 .body(new AuthRequest(username, password))
+                .when()
+                .post("/auth");
+    }
+
+    /**
+     * Raw credential map — unlike {@link #createToken(String, String)} this allows
+     * absent fields, which negative tests need.
+     */
+    public Response createToken(Map<String, String> credentials) {
+        return given(SpecFactory.jsonRequest())
+                .body(credentials)
                 .when()
                 .post("/auth");
     }

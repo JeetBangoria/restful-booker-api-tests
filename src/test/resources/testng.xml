@@ -5,10 +5,14 @@
         <classes>
             <class name="com.jeetbangoria.restfulbooker.tests.HealthCheckTest"/>
             <class name="com.jeetbangoria.restfulbooker.tests.auth.AuthTests"/>
+            <class name="com.jeetbangoria.restfulbooker.tests.auth.AuthNegativeTests"/>
             <class name="com.jeetbangoria.restfulbooker.tests.booking.CreateBookingTests"/>
             <class name="com.jeetbangoria.restfulbooker.tests.booking.GetBookingTests"/>
             <class name="com.jeetbangoria.restfulbooker.tests.booking.UpdateBookingTests"/>
             <class name="com.jeetbangoria.restfulbooker.tests.booking.DeleteBookingTests"/>
+            <class name="com.jeetbangoria.restfulbooker.tests.booking.BookingNegativeTests"/>
+            <class name="com.jeetbangoria.restfulbooker.tests.booking.BookingDataDrivenTests"/>
+            <class name="com.jeetbangoria.restfulbooker.tests.booking.BookingContractTests"/>
         </classes>
     </test>
 </suite>
