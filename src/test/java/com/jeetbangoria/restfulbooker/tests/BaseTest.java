@@ -49,8 +49,13 @@ public abstract class BaseTest {
                 .statusCode(200)
                 .extract()
                 .as(BookingResponse.class);
-        createdBookingIds.add(created.getBookingid());
+        registerForCleanup(created.getBookingid());
         return created;
+    }
+
+    /** Registers an existing booking id for cleanup after the test. */
+    protected void registerForCleanup(int bookingId) {
+        createdBookingIds.add(bookingId);
     }
 
     @AfterMethod(alwaysRun = true)

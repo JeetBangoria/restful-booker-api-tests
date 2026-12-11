@@ -25,9 +25,12 @@ public class BookingContractTests extends BaseTest {
 
     @Test(groups = "regression")
     public void createBookingResponseMatchesSchema() {
-        bookingClient.create(BookingTestData.aValidBooking())
+        int id = bookingClient.create(BookingTestData.aValidBooking())
                 .then()
                 .statusCode(200)
-                .body(matchesJsonSchemaInClasspath("schema/create-booking-response-schema.json"));
+                .body(matchesJsonSchemaInClasspath("schema/create-booking-response-schema.json"))
+                .extract()
+                .path("bookingid");
+        registerForCleanup(id);
     }
 }
